@@ -1,6 +1,6 @@
 # Jio AirFiber ODU Unlock and Firmware Guides
 
-Community-maintained model-specific guides for Jio AirFiber ODU devices (JODU51641, JODU51642, JODU52041, JODU52140, JODU52240, and JODU52540). This repository documents local access, firmware recovery and downgrade, ACS configuration, and companion-app/eSIM workflows. Here, “unlock” refers to documented ODU access and firmware procedures, not carrier or SIM unlocking.
+Community-maintained model-specific guides for Jio AirFiber ODU devices (JODU51641, JODU51642, JODU51643, JODU52041, JODU52140, JODU52240, and JODU52540). This repository documents local access, firmware recovery and downgrade, ACS configuration, and companion-app/eSIM workflows. Here, “unlock” refers to documented ODU access and firmware procedures, not carrier or SIM unlocking.
 
 > [!IMPORTANT]
 > Application credit: HONEY ([@H0NEYJI](https://t.me/H0NEYJI))
@@ -15,6 +15,7 @@ Community-maintained model-specific guides for Jio AirFiber ODU devices (JODU516
 |---|---|---|
 | JODU51641 | USB-C → Fastboot → recovery/recoveryfs → persistent ADB (`build_type=debug`) → WebUI `.ffw` upload → ACS block | [51641 / 51642](docs/models/51641-51642.md) |
 | JODU51642 | USB-C → Fastboot → recovery/recoveryfs → persistent ADB (`build_type=debug`) → WebUI `.ffw` upload → ACS block | [51641 / 51642](docs/models/51641-51642.md) |
+| JODU51643 | WebUI PIN command injection → root telnet shell → SSH key, ACS off, Router mode, Web UI unlock (single script) | [51643](docs/models/51643.md) |
 | JODU52041 | WebUI firmware update | [52041](docs/models/52041.md) |
 | JODU52140 | UART shell → post-boot setup → SSH → ACS/CWMP/heartbeat changes | [52140](docs/models/52140.md) |
 | JODU52240 | WebUI firmware update | [52240](docs/models/52240.md) |
@@ -36,6 +37,8 @@ JIOAF/
 ├── devices/
 │   ├── 51641/
 │   ├── 51642/
+│   ├── 51643/
+│   │   └── jio_odu_unlock.py
 │   ├── 52041/
 │   ├── 52140/
 │   ├── 52240/
@@ -88,6 +91,23 @@ UBI numbers follow attach order: the same system rootfs that is `/dev/ubi1_0` in
 Only one payload may run at a time; concurrent probes collide on the mountpoint.
 
 See [the full guide](docs/models/51641-51642.md).
+
+## 51643 overview
+
+JODU51643 is accessed entirely through its WebUI — no USB/Fastboot or UART
+needed. `devices/51643/jio_odu_unlock.py` (Python 3 standard library only) runs
+from the web admin password or an existing `QSESSIONID` cookie:
+
+```sh
+python3 devices/51643/jio_odu_unlock.py --password '<web-admin-password>'
+```
+
+It injects a command through the cellular PIN management endpoint to start a
+root `telnetd` on port 2323, installs a root SSH key on port 22, turns ACS /
+TR-069 off, switches the box to Router mode, and unlocks the hidden WebUI pages
+(TechHd, DHCP server, PMIPv6, IPSec, OpenVPN, EoGRE). It reboots at the end.
+
+See [the 51643 guide](docs/models/51643.md).
 
 ## 52041 / 52240 / 52540 overview
 

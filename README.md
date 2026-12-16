@@ -170,6 +170,7 @@ See [CREDITS.md](CREDITS.md) for full model-by-model attribution.
 
 - **51641:** 2.68 KB/S ([@Daaru_Chakhna](https://t.me/Daaru_Chakhna))
 - **51642:** 2.68 KB/S ([@Daaru_Chakhna](https://t.me/Daaru_Chakhna)), Richard Dawkins ([@RichardDawkinsIN](https://t.me/RichardDawkinsIN))
+- **51643:** themayankraut ([@themayankraut](https://github.com/themayankraut))
 - **52041:** HONEY ([@H0NEYJI](https://t.me/H0NEYJI))
 - **52140:** Bluenecko, HONEY ([@H0NEYJI](https://t.me/H0NEYJI)), 2.68 KB/S ([@Daaru_Chakhna](https://t.me/Daaru_Chakhna))
 - **52240 / 52540:** HONEY ([@H0NEYJI](https://t.me/H0NEYJI))
